@@ -1,0 +1,21 @@
+package AstroLabServer.onlyServerCommand;
+
+import AstroLabServer.collection.CustomCollection;
+import java.util.HashMap;
+import java.util.Map;
+
+public class ServerCommandManager {
+    private final Map<String, OnlyServerCommand> commandList = new HashMap<>();
+
+    public ServerCommandManager() {
+        commandList.put("exit", new OnlyServerExit());
+    }
+
+    public OnlyServerResult executeCommand(String commandName) throws Exception {
+        OnlyServerCommand onlyServerCommand = commandList.get(commandName);
+        if (onlyServerCommand == null) {
+            throw new Exception("Unexpected command: '" + commandName + "'!");
+        }
+        return onlyServerCommand.execute();
+    }
+}
